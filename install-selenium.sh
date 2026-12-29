@@ -1,5 +1,9 @@
 #!/usr/bin/bash
 
+# Install the Python environment in this checkout before changing directories.
+project_dir=$(cd "$(dirname "$0")" && pwd) || exit 1
+uv sync --locked --project "$project_dir" || exit 1
+
 echo "Changing to home directory..."
 pushd "$HOME"
 
@@ -36,9 +40,6 @@ wget $(echo "$meta_data" | jq -r '.channels.Stable.downloads.chromedriver[0].url
 
 echo "Unzip the binary file and make it executable..."
 unzip chromedriver-linux64.zip
-
-echo "Install Selenium..."
-python3 -m pip install selenium
 
 echo "Removing archive files"
 rm chrome-linux64.zip  chromedriver-linux64.zip
